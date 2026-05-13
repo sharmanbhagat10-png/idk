@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Misty Pav Bhaji – Surat's Favourite Street Food</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #FF6B00;
+      --deep: #B83200;
+      --yellow: #FFD600;
+      --cream: #FFF8ED;
+      --brown: #3B1A00;
+      --green: #2D7A3A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(255,248,237,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--orange);
+    }
+    .nav-logo {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--orange);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--green); }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a {
+      text-decoration: none; color: var(--brown);
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--orange); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 120px 24px 60px;
+      position: relative;
+      background: linear-gradient(160deg, #fff3dc 0%, #ffe5b0 60%, #ffd580 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 30%, rgba(255,107,0,0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 70%, rgba(255,214,0,0.15) 0%, transparent 50%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 100px;
+      margin-bottom: 20px;
+      animation: fadeDown 0.7s ease both;
+    }
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--orange);
+      text-shadow: 4px 4px 0 var(--deep);
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+    .hero h1 em {
+      display: block; color: var(--brown);
+      text-shadow: 3px 3px 0 rgba(184,50,0,0.2);
+      font-style: normal;
+    }
+    .hero-sub {
+      margin: 20px 0 36px;
+      font-size: 1.1rem; color: #6b3a00; max-width: 520px;
+      animation: fadeDown 0.8s 0.2s ease both;
+    }
+    .hero-cta {
+      display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 0.8s 0.35s ease both;
+    }
+    .btn {
+      padding: 14px 32px; border-radius: 50px; font-size: 1rem;
+      font-weight: 600; cursor: pointer; border: none;
+      text-decoration: none; transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn-primary { background: var(--orange); color: #fff; box-shadow: 0 4px 16px rgba(255,107,0,0.4); }
+    .btn-outline { background: transparent; color: var(--orange); border: 2.5px solid var(--orange); }
+
+    /* Floating icons */
+    .floaters { position: absolute; inset: 0; pointer-events: none; }
+    .floater {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: float 4s ease-in-out infinite;
+      opacity: 0.55;
+    }
+    .floater:nth-child(1){ top:12%; left:8%; animation-delay:0s; }
+    .floater:nth-child(2){ top:20%; right:10%; animation-delay:0.6s; font-size:3.5rem; }
+    .floater:nth-child(3){ bottom:20%; left:5%; animation-delay:1.2s; font-size:2rem; }
+    .floater:nth-child(4){ bottom:15%; right:7%; animation-delay:1.8s; font-size:3rem; }
+    .floater:nth-child(5){ top:50%; left:3%; animation-delay:0.9s; font-size:2.2rem; }
+    .floater:nth-child(6){ top:40%; right:3%; animation-delay:2.1s; font-size:2.8rem; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-4deg); }
+      50%      { transform: translateY(-18px) rotate(4deg); }
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800; color: var(--brown);
+      line-height: 1.1; margin-bottom: 16px;
+    }
+
+    /* ── WHY MISTY ── */
+    .why {
+      background: var(--orange);
+      clip-path: polygon(0 6%, 100% 0%, 100% 94%, 0 100%);
+      padding: 100px 24px;
+      color: #fff;
+    }
+    .why .section-label { color: var(--yellow); }
+    .why .section-title { color: #fff; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px; margin-top: 48px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .why-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.2); }
+    .why-card .icon { font-size: 2.8rem; margin-bottom: 14px; }
+    .why-card h3 { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .why-card p { font-size: 0.9rem; opacity: 0.88; line-height: 1.6; }
+
+    /* ── MENU ── */
+    .menu { background: #fff8ed; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 48px;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(59,26,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(59,26,0,0.14); }
+    .menu-img {
+      height: 170px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #ffe0b0, #ffd080);
+    }
+    .menu-body { padding: 22px 24px; }
+    .menu-body h3 { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; }
+    .menu-body p { font-size: 0.88rem; color: #7a4a10; margin: 8px 0 12px; line-height: 1.5; }
+    .menu-price {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff; font-weight: 700; font-size: 0.9rem;
+      padding: 4px 16px; border-radius: 50px;
+    }
+    .menu-veg {
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid var(--green); border-radius: 3px;
+      position: relative; margin-right: 6px; vertical-align: middle;
+    }
+    .menu-veg::after {
+      content: ''; position: absolute;
+      width: 8px; height: 8px;
+      background: var(--green); border-radius: 50%;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+
+    /* ── LOCATION ── */
+    .location-section {
+      background: linear-gradient(135deg, #3B1A00 0%, #6b3000 100%);
+      color: #fff;
+      clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+      padding: 110px 24px;
+    }
+    .location-section .section-label { color: var(--yellow); }
+    .location-section .section-title { color: #fff; }
+    .location-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center; margin-top: 48px;
+    }
+    @media(max-width:700px){ .location-grid { grid-template-columns: 1fr; } }
+    .loc-info p { font-size: 1rem; line-height: 1.8; opacity: 0.88; }
+    .loc-info p strong { color: var(--yellow); }
+    .loc-detail {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .loc-icon { font-size: 1.6rem; margin-top: 2px; }
+    .map-box {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      border: 3px solid rgba(255,255,255,0.1);
+    }
+    .map-box iframe {
+      width: 100%; height: 340px; border: none; display: block;
+    }
+    .map-placeholder {
+      width: 100%; height: 340px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 3rem; gap: 12px;
+    }
+    .map-placeholder p { font-size: 0.9rem; opacity: 0.7; }
+    .map-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 24px;
+      background: var(--yellow); color: var(--brown);
+      padding: 13px 28px; border-radius: 50px; font-weight: 700;
+      text-decoration: none; font-size: 0.95rem;
+      transition: transform 0.18s;
+    }
+    .map-link:hover { transform: translateY(-3px); }
+
+    /* ── HOURS ── */
+    .hours-row {
+      display: flex; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.95rem;
+    }
+    .hours-row:last-child { border: none; }
+    .open-badge {
+      display: inline-block;
+      background: var(--green); color: #fff;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      padding: 2px 10px; border-radius: 50px;
+      vertical-align: middle; margin-left: 8px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--yellow); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Misty <span>Pav Bhaji</span></div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="floaters">
+    <span class="floater">🍛</span>
+    <span class="floater">🥖</span>
+    <span class="floater">🌶️</span>
+    <span class="floater">🧈</span>
+    <span class="floater">🍋</span>
+    <span class="floater">🫙</span>
+  </div>
+  <span class="hero-badge">📍 City Light, Surat · Est. in Athwa</span>
+  <h1>Misty<em>Pav Bhaji</em></h1>
+  <p class="hero-sub">Surat's most beloved street-food stop — where buttery, spiced bhaji meets perfectly toasted pav, every single day.</p>
+  <div class="hero-cta">
+    <a href="#menu" class="btn btn-primary">🍽️ View Menu</a>
+    <a href="#location" class="btn btn-outline">📍 Find Us</a>
+  </div>
+</section>
+
+<!-- WHY MISTY -->
+<section class="why">
+  <div class="container">
+    <p class="section-label">Why we're special</p>
+    <h2 class="section-title">The Misty Experience</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon">🧈</div>
+        <h3>Loaded with Butter</h3>
+        <p>Every serving is generously topped with fresh Amul butter — the way a good pav bhaji should be.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">🌶️</div>
+        <h3>Secret Spice Blend</h3>
+        <p>Our signature masala recipe has been crafted over years of perfecting the boldest, most aromatic flavour.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">🔥</div>
+        <h3>Cooked Fresh Daily</h3>
+        <p>No reheated bhaji here — everything is cooked fresh on our huge iron tawa right in front of you.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">💚</div>
+        <h3>100% Vegetarian</h3>
+        <p>Proudly pure veg. Every item on our menu is made with love, freshness, and zero compromise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <p class="section-label">What we serve</p>
+    <h2 class="section-title">Our Mouth-Watering Menu</h2>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="menu-img">🍛</div>
+        <div class="menu-body">
+          <h3><span class="menu-veg"></span>Classic Pav Bhaji</h3>
+          <p>The original — thick spiced vegetable mash served sizzling hot with 2 buttery pavs, onion, lemon & coriander.</p>
+          <span class="menu-price">Starting ₹70</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">🧀</div>
+        <div class="menu-body">
+          <h3><span class="menu-veg"></span>Cheese Pav Bhaji</h3>
+          <p>Our classic bhaji smothered in a generous layer of melted cheese. Pure indulgence in every bite.</p>
+          <span class="menu-price">Starting ₹100</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">🌿</div>
+        <div class="menu-body">
+          <h3><span class="menu-veg"></span>Jain Pav Bhaji</h3>
+          <p>Made without onion, garlic, or root vegetables — specially crafted for Jain patrons without compromising taste.</p>
+          <span class="menu-price">Starting ₹80</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">🔥</div>
+        <div class="menu-body">
+          <h3><span class="menu-veg"></span>Tawa Masala Bhaji</h3>
+          <p>Extra masala, extra butter, extra love — prepared right on the tawa with a dramatic sizzle and aromatic tempering.</p>
+          <span class="menu-price">Starting ₹90</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">🫙</div>
+        <div class="menu-body">
+          <h3><span class="menu-veg"></span>Special Misty Bhaji</h3>
+          <p>Our chef's pride — loaded with extra veggies, a special spice mix, and double butter. The crowd favourite!</p>
+          <span class="menu-price">Starting ₹110</span>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">🥤</div>
+        <div class="menu-body">
+          <h3><span class="menu-veg"></span>Cold Drinks & Chaas</h3>
+          <p>Cool off with chilled soft drinks, nimbu pani, or refreshing masala chaas — the perfect bhaji companion.</p>
+          <span class="menu-price">Starting ₹20</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+  <div class="container">
+    <p class="section-label">Where to find us</p>
+    <h2 class="section-title">Come Visit Us in Surat</h2>
+    <div class="location-grid">
+
+      <div class="loc-info">
+        <div class="loc-detail">
+          <span class="loc-icon">📍</span>
+          <div>
+            <strong style="color:#FFD600; font-size:1rem;">Address</strong>
+            <p>Shop No. 4, Square Point<br>Opp. Ashok Pan House<br>City Light Town, Athwa<br>Surat, Gujarat – 395007</p>
+          </div>
+        </div>
+        <div class="loc-detail">
+          <span class="loc-icon">🕐</span>
+          <div>
+            <strong style="color:#FFD600; font-size:1rem;">Opening Hours</strong>
+            <div class="hours-row"><span>Mon – Fri</span><span>11:00 AM – 11:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span>11:00 AM – 11:30 PM</span></div>
+            <div class="hours-row"><span>Sunday</span><span>10:30 AM – 11:30 PM <span class="open-badge">Busy!</span></span></div>
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/GkRXq8E6gLQLRcco7" target="_blank" class="map-link">
+          🗺️ Open in Google Maps
+        </a>
+      </div>
+
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.9!2d72.7936!3d21.1702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04d40a7549d6f%3A0x40b68bcfddd193f0!2sMISTY%20PAV%20BHAJI!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with ❤️ &amp; 🧈 in Surat &nbsp;|&nbsp; <strong>Misty Pav Bhaji</strong> · City Light, Athwa, Surat 395007</p>
+  <p style="margin-top:8px;font-size:0.8rem;opacity:0.5;">© 2026 Misty Pav Bhaji. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
